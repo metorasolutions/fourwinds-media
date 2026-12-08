@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FCC Public Records - 4Winds Media</title>
+<meta name="description" content="4Winds Media purchases and builds TV and radio stations in rural markets, creates original broadcast, digital and social content, and partners with Native American tribes to preserve heritage, music, and art.">
+<style>
+  :root{
+    --navy:#0d2b45;
+    --navy-deep:#081d30;
+    --amber:#e8960f;
+    --amber-dark:#c67a08;
+    --cream:#faf6ef;
+    --ink:#1d2733;
+    --muted:#5b6b7d;
+    --card:#ffffff;
+    --band:#0d2b45;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--cream);line-height:1.6}
+  h1,h2,h3{font-family:Georgia,"Times New Roman",serif;color:var(--navy);line-height:1.2}
+  a{color:inherit}
+
+  /* Header */
+  header{position:sticky;top:0;z-index:50;background:rgba(8,29,48,.96);backdrop-filter:blur(6px);color:#fff}
+  .nav{max-width:1140px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:14px 24px}
+  .brand{font-family:Georgia,serif;font-size:1.35rem;letter-spacing:.5px}
+  .brand span{color:var(--amber)}
+  .nav-links{display:flex;gap:26px;align-items:center;font-size:.95rem}
+  .nav-links a{text-decoration:none;opacity:.9}
+  .nav-links a:hover{opacity:1;color:var(--amber)}
+  .btn{display:inline-block;background:var(--amber);color:#1a1a1a !important;text-decoration:none;font-weight:600;padding:10px 22px;border-radius:6px;border:none;cursor:pointer;font-size:.95rem}
+  .btn:hover{background:var(--amber-dark)}
+  .btn-outline{background:transparent;color:var(--navy) !important;border:2px solid var(--navy)}
+  .btn-outline:hover{background:var(--navy);color:#fff !important}
+
+  /* Hero */
+  .hero{background:linear-gradient(135deg,var(--navy-deep) 0%,var(--navy) 60%,#134a6b 100%);color:#fff;overflow:hidden}
+  .hero-inner{max-width:1140px;margin:0 auto;padding:84px 24px 72px;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+  .kicker{text-transform:uppercase;letter-spacing:3px;font-size:.78rem;color:var(--amber);font-weight:700;margin-bottom:18px}
+  .hero h1{color:#fff;font-size:3.1rem;margin-bottom:20px;font-weight:700}
+  .hero p.lede{font-size:1.15rem;opacity:.92;max-width:34rem;margin-bottom:30px}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+  .hero-art{border:1px solid rgba(232,150,15,.35);border-radius:14px;overflow:hidden;min-height:340px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+  .hero-art img{width:100%;height:100%;min-height:340px;object-fit:cover;display:block}
+
+  /* Intro / mission */
+  .intro{max-width:820px;margin:0 auto;padding:72px 24px 20px;text-align:center}
+  .intro h2{font-size:2rem;margin-bottom:18px}
+  .intro p{font-size:1.12rem;color:var(--muted)}
+  .intro p strong{color:var(--ink)}
+
+  /* Services grid */
+  .services{max-width:1140px;margin:0 auto;padding:56px 24px 24px}
+  .section-head{text-align:center;margin-bottom:40px}
+  .section-head h2{font-size:2rem;margin-bottom:10px}
+  .section-head p{color:var(--muted);max-width:620px;margin:0 auto}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .card{background:var(--card);border-radius:12px;padding:30px 26px;box-shadow:0 6px 22px rgba(13,43,69,.07);border-top:4px solid var(--amber);transition:transform .2s ease,box-shadow .2s ease}
+  .card:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(13,43,69,.12)}
+  .card .icon{font-size:1.7rem;margin-bottom:12px}
+  .card h3{font-size:1.18rem;margin-bottom:10px}
+  .card p{font-size:.97rem;color:var(--muted)}
+
+  /* Tribal band */
+  .band{background:var(--band);color:#fff;margin-top:64px}
+  .band-inner{max-width:960px;margin:0 auto;padding:72px 24px;display:grid;grid-template-columns:1fr 1.4fr;gap:44px;align-items:center}
+  .band h2{color:#fff;font-size:2rem;margin-bottom:6px}
+  .band .kicker{margin-bottom:12px}
+  .band p{opacity:.92;font-size:1.05rem}
+  .band p + p{margin-top:14px}
+  .band-img{border-radius:12px;overflow:hidden;box-shadow:0 14px 40px rgba(0,0,0,.4);border:1px solid rgba(232,150,15,.3)}
+  .band-img img{width:100%;height:100%;min-height:300px;object-fit:cover;display:block}
+
+  /* Broadcast + digital */
+  .combo{max-width:1140px;margin:0 auto;padding:72px 24px;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+  .combo h2{font-size:2rem;margin-bottom:16px}
+  .combo p{color:var(--muted);margin-bottom:14px}
+  .combo ul{list-style:none;margin-top:18px}
+  .combo li{padding:10px 0;border-bottom:1px solid #e4dccb;font-size:1rem}
+  .combo li::before{content:"▸ ";color:var(--amber-dark);font-weight:700}
+  .combo-art{position:relative;border-radius:14px;min-height:340px;overflow:hidden;color:#fff;box-shadow:0 14px 40px rgba(13,43,69,.25)}
+  .combo-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .combo-art blockquote{position:absolute;left:0;right:0;bottom:0;padding:56px 36px 28px;background:linear-gradient(transparent,rgba(6,20,35,.92));font-family:Georgia,serif;font-size:1.4rem;line-height:1.45}
+  .combo-art blockquote footer{margin-top:10px;font-family:inherit;font-size:.85rem;opacity:.75}
+
+  /* Acquisition callout */
+  .acquire{max-width:1140px;margin:0 auto;padding:0 24px 72px}
+  .acquire-card{background:#fff;border:1px solid #e7ddc8;border-left:6px solid var(--amber);border-radius:10px;padding:32px 34px;display:flex;gap:24px;align-items:flex-start;box-shadow:0 6px 22px rgba(13,43,69,.06)}
+  .badge{display:inline-block;background:var(--navy);color:#fff;font-size:.75rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:6px 14px;border-radius:20px;margin-bottom:12px}
+  .acquire-card h3{font-size:1.4rem;margin-bottom:8px}
+  .acquire-card p{color:var(--muted)}
+
+  /* Contact */
+  .contact{background:var(--navy-deep);color:#fff;text-align:center}
+  .contact-inner{max-width:720px;margin:0 auto;padding:80px 24px}
+  .contact h2{color:#fff;font-size:2.2rem;margin-bottom:14px}
+  .contact p{opacity:.85;margin-bottom:28px}
+  .contact a.email{font-size:1.4rem;color:var(--amber);text-decoration:none;font-weight:600}
+  .contact a.email:hover{text-decoration:underline}
+
+  footer{background:#061423;color:#8fa3b8;text-align:center;padding:26px 20px;font-size:.85rem}
+  footer p + p{margin-top:6px}
+  footer a{color:var(--amber);text-decoration:none}
+  footer a:hover{text-decoration:underline}
+  .footer-legal{font-size:.82rem}
+
+  /* Contact form */
+  .contact-form{max-width:640px;margin:34px auto 0;text-align:left}
+  .contact-form input[type=text],.contact-form input[type=email],.contact-form input[type=tel],.contact-form textarea{width:100%;padding:13px 16px;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.97);color:var(--ink);font-size:1rem;margin-bottom:14px;font-family:inherit}
+  .contact-form textarea{resize:vertical;min-height:120px}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .topics-label{color:#fff;font-weight:600;margin:6px 0 12px;font-size:.98rem}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+  .chip{position:relative}
+  .chip input{position:absolute;opacity:0;pointer-events:none}
+  .chip span{display:inline-block;padding:9px 18px;border-radius:999px;background:rgba(255,255,255,.12);color:#fff;font-size:.9rem;cursor:pointer;border:1px solid rgba(255,255,255,.3);transition:background .15s,color .15s}
+  .chip input:checked + span{background:var(--amber);border-color:var(--amber);color:#1a1a1a;font-weight:600}
+  .chip input:focus-visible + span{outline:2px solid #fff;outline-offset:2px}
+  .consent{display:flex;gap:10px;align-items:flex-start;color:#fff;font-size:.9rem;margin:4px 0 20px;cursor:pointer}
+  .consent input{margin-top:4px;flex-shrink:0}
+  .consent a{color:var(--amber)}
+  .contact-form .btn{border:none;cursor:pointer;font-size:1rem}
+  .hidden-field{display:none}
+  .alt-contact{margin-top:26px}
+
+  /* Legal sections */
+  .legal{background:#fff;padding:72px 24px;border-top:1px solid #eee5d3}
+  .legal-inner{max-width:820px;margin:0 auto}
+  .legal h2{font-size:1.9rem;margin-bottom:6px}
+  .legal-updated{color:var(--muted);font-size:.9rem;margin-bottom:14px}
+  .legal-intro{color:var(--muted);margin-bottom:20px}
+  .legal details{border:1px solid #e7ddc8;border-radius:10px;margin-bottom:12px;background:var(--cream)}
+  .legal summary{cursor:pointer;font-weight:600;color:var(--navy);padding:16px 20px;list-style:none;font-size:1.02rem}
+  .legal summary::-webkit-details-marker{display:none}
+  .legal summary::before{content:"+ ";color:var(--amber-dark);font-weight:700}
+  .legal details[open] summary::before{content:"- "}
+  .legal-body{padding:0 20px 18px}
+  .legal-body p,.legal-body ul{color:var(--muted);font-size:.97rem;margin-bottom:12px}
+  .legal-body ul{padding-left:20px}
+  .legal-body p:last-child,.legal-body ul:last-child{margin-bottom:0}
+  .legal-body a{color:var(--amber-dark)}
+
+  @media(max-width:900px){
+    .hero-inner,.band-inner,.combo{grid-template-columns:1fr}
+    .grid{grid-template-columns:1fr 1fr}
+    .hero h1{font-size:2.3rem}
+    .nav-links{gap:14px;font-size:.85rem}
+  }
+  @media(max-width:600px){
+    .grid{grid-template-columns:1fr}
+    .nav-links a:not(.btn){display:none}
+  }
+
+  /* Simple header for legal pages */
+  .page-header{background:var(--navy);padding:18px 24px;position:sticky;top:0;z-index:50}
+  .page-header .wrap{max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+  .page-header .brand{color:#fff;font-weight:700;font-size:1.15rem;text-decoration:none;display:flex;align-items:center;gap:10px}
+  .page-header .brand-mark{width:28px;height:28px}
+  .page-header nav{display:flex;gap:22px}
+  .page-header nav a{color:#fff;text-decoration:none;font-size:.95rem;opacity:.85}
+  .page-header nav a:hover{opacity:1;color:var(--amber)}
+
+  .doc-list{list-style:none !important;padding-left:0 !important}
+  .doc-list li{padding:12px 0;border-bottom:1px solid #e4dccb;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .doc-list li:last-child{border-bottom:none}
+  .doc-name{font-weight:600;color:var(--ink)}
+  .doc-note{font-size:.85rem;color:var(--muted);font-style:italic}
+  .doc-list a{color:var(--amber-dark);font-weight:600}
+</style>
+</head>
+<body>
+<header class="page-header">
+  <div class="wrap">
+    <a class='brand' href='/'><img src="images/favicon-amber.png" alt="4Winds Media logo" class="brand-mark">4Winds Media</a>
+    <nav><a href='/'>Home</a><a href='/#what'>What We Do</a><a href='/#where'>Where We Are</a><a href='/#contact'>Contact</a></nav>
+  </div>
+</header>
+<section class="legal" id="notices">
+  <div class="legal-inner">
+    <div class="kicker">Transparency</div>
+    <h2>FCC Public Records</h2>
+    <p class="legal-updated">Last updated: October 13, 2026</p>
+    <p class="legal-intro">Official company notices and Federal Communications Commission documentation for 4Winds Media Corporation stations. Documents are added as they become available.</p>
+
+    <details open>
+      <summary>FCC Documentation</summary>
+      <div class="legal-body">
+        <ul class="doc-list">
+          <li><span class="doc-name">Station License Authorization</span> <span class="doc-note">coming soon</span></li>
+          <li><span class="doc-name">FCC Public Inspection File</span> <span class="doc-note">coming soon</span></li>
+          <li><span class="doc-name">EEO Public File Report</span> <span class="doc-note">coming soon</span></li>
+        </ul>
+      </div>
+    </details>
+
+    <details>
+      <summary>Official Notices</summary>
+      <div class="legal-body">
+        <ul class="doc-list">
+          <li><span class="doc-name">No notices published yet.</span></li>
+        </ul>
+      </div>
+    </details>
+
+    <p class="legal-intro" style="margin-top:24px">Questions about these documents? <a href='/#contact'>Contact us</a>.</p>
+  </div>
+</section>
+<footer>
+  <p>&copy; 2026 4Winds Media Corporation. All rights reserved.</p>
+  <p>Bringing community back to local broadcasting.</p>
+  <p class="footer-legal"><a href='/privacy'>Privacy Policy</a> &middot; <a href='/terms'>Terms of Service</a> &middot; <a href='/use-of-ai'>Use of AI</a> &middot; <a href='/notices'>FCC public records</a></p>
+  <p>Designed and maintained by <a href="https://go.riverrun.digital/home" target="_blank" rel="noopener">RiverRun Digital Media</a> - a US-based Service Disabled Veteran Owned Small Business and HubZone Company.</p>
+</footer>
+</body>
+</html>
